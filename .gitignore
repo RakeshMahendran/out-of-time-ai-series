@@ -1,0 +1,38 @@
+# Secrets
+.env
+*.env
+.env.*
+
+# Model weights and caches
+models/
+checkpoints/
+*.safetensors
+*.ckpt
+*.gguf
+*.pth
+*.bin
+.cache/
+huggingface/
+
+# Generated media
+outputs/
+renders/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.webp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
