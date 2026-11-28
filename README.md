@@ -10,6 +10,7 @@ An English-first YouTube series in which a Coimbatore engineer time-travels thro
 | `research/market-research-report.md` | Market research (2026-11-28): why AI channels got demonetized, what successful channels do, the Indian history niche and its risks, YPP rules incl. the Feb 2027 changes, and the playbook + do/don't list |
 | `CLAUDE.md` | Project context and rules for Claude Code sessions (here and on the VM) |
 | `research/notes/` | Raw research notes behind the report, with sources |
+| `learning/` | Hands-on learning path (Module 1: ComfyUI + FLUX basics) |
 | `pipeline/` | *(coming next)* VM setup and the ComfyUI-API generation scripts |
 
 ## Key decisions so far
