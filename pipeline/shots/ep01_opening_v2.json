@@ -1,0 +1,124 @@
+{
+  "episode": "ep01",
+  "title": "The Dam on Sand: opening v2 (Z-Image + Kavin LoRA, voice, music)",
+  "note": "v2: free/commercial stack. Kavin shots use the kvn_man LoRA. VO by Indic Parler-TTS.",
+  "kavin": "kvn_man, a South Indian man with short curly black hair, thin rimless round glasses, light stubble, grey half-sleeve cotton shirt",
+  "style": {
+    "past": "cinematic film still, 35mm anamorphic, natural light, warm earthy color grade, subtle film grain, realistic textures, historically accurate South Asian setting",
+    "present": "cinematic film still, 35mm anamorphic, cool blue evening light, subtle film grain, realistic textures, present-day South Indian home"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "scene": 1,
+      "era": "past",
+      "keyframe": "wide aerial shot of a broad sandy river in flood, hundreds of ancient Tamil labourers in loincloths forming lines across the water, carrying large rough boulders, dawn haze",
+      "motion": "slow aerial glide forward over the river, lines of labourers wading and passing boulders hand to hand, brown water flowing, dawn haze drifting"
+    },
+    {
+      "id": 2,
+      "scene": 1,
+      "era": "past",
+      "keyframe": "medium shot, {kavin}, waist-deep in brown river water, glasses splashed, shouting, surrounded by bare-chested ancient Tamil labourers in loincloths, a boulder lowered on ropes beside him",
+      "motion": "the man shouts and gestures while water splashes around him, labourers strain on ropes lowering a heavy boulder, handheld camera"
+    },
+    {
+      "id": 3,
+      "scene": 1,
+      "era": "past",
+      "keyframe": "close-up of a huge boulder dropping into churning brown river water, splash",
+      "motion": "the boulder plunges into the water and a large splash erupts in slow motion, droplets flying, water churning",
+      "transition": "cut"
+    },
+    {
+      "id": 4,
+      "scene": 2,
+      "era": "present",
+      "keyframe": "night, interior of an old Coimbatore house, ceiling fan stopped, single oil lamp lit on a wooden table, cool blue moonlight through window bars",
+      "motion": "the oil lamp flame flickers gently, the ceiling fan blades slowly coast to a stop, moonlight steady through the window bars, still camera"
+    },
+    {
+      "id": 5,
+      "scene": 2,
+      "era": "present",
+      "keyframe": "close-up of a man's hand brushing dust off an antique 1930s brass surveyor's instrument on a wooden table at night: a short brass telescope mounted on a round brass base with three levelling screws, black enamel details, a small cracked glass bubble vial glowing amber on top, oil lamp light, old Coimbatore house interior",
+      "motion": "the hand slowly brushes dust off the brass instrument, the spirit bubble begins to glow brighter amber, slow push-in"
+    },
+    {
+      "id": 6,
+      "scene": 2,
+      "era": "present",
+      "keyframe": "extreme macro close-up indoors at night of a small cracked glass spirit-bubble vial set in old brass on an antique surveying telescope, the bubble glowing bright amber from within, light flaring, dark background",
+      "motion": "the glowing bubble brightens steadily until white light floods the whole frame"
+    },
+    {
+      "id": 7,
+      "scene": 2,
+      "era": "past",
+      "keyframe": "{kavin}, waking face-down on a sandy riverbank at sunrise, propped on one arm, confused, wide river and palm trees behind him",
+      "motion": "the man slowly pushes himself up from the sand and looks around, confused, the river flows behind him, palm fronds sway in a light breeze",
+      "transition": "cut"
+    }
+  ],
+  "cards": [
+    {
+      "after_shot": 3,
+      "text": "OUT OF TIME",
+      "seconds": 2.0
+    },
+    {
+      "on_shot": 7,
+      "lower_third": "The Kaveri river, c. 150 CE"
+    }
+  ],
+  "subtitles": [
+    {
+      "shots": [
+        1,
+        3
+      ],
+      "lines": [
+        "Two thousand years ago, these people built a dam on sand.",
+        "And I was about to tell them they were doing it wrong."
+      ]
+    },
+    {
+      "shots": [
+        4,
+        7
+      ],
+      "lines": [
+        "Paati said my great-grandfather surveyed half the rivers in Tamil Nadu with this thing.",
+        "During a power cut, I picked it up to look at the initials. R.V.",
+        "The bubble lit up.",
+        "Then I was lying on a riverbank, and the power lines were gone."
+      ]
+    }
+  ],
+  "keyframe_workflow": "keyframe_zimage.json",
+  "lora": {
+    "file": "kavin_zimage_v2_000001000.safetensors",
+    "strength": 0.9,
+    "shots": [
+      2,
+      7
+    ]
+  },
+  "vo": [
+    {
+      "shots": [
+        1,
+        3
+      ],
+      "text": "Two thousand years ago, these people built a dam on sand. And I was about to tell them they were doing it wrong."
+    },
+    {
+      "shots": [
+        4,
+        7
+      ],
+      "text": "Paati said my great-grandfather surveyed half the rivers in Tamil Nadu with this thing. During a power cut, I picked it up to look at the initials. R.V. The bubble lit up. Then I was lying on a riverbank, and the power lines were gone.",
+      "tts_text": "Paati said my great-grandfather surveyed half the rivers in Tamil Nadu with this thing. During a power cut, I picked it up to look at the initials. Arr, Vee. The bubble lit up. Then I was lying on a riverbank, and the power lines were gone."
+    }
+  ]
+}

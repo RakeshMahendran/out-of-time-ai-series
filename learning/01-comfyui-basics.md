@@ -67,7 +67,7 @@ The easiest route is a built-in template. In the ComfyUI menu, go to **Workflow 
 - FLUX.1 dev is a **gated** model on Hugging Face. Log in there, accept its license, then download. For downloads on the VM, use `huggingface-cli login` and a token you create on Hugging Face. Keep the token out of the repo.
 - Files go into `~/ComfyUI/models/` subfolders: `checkpoints/`, `diffusion_models/`, `text_encoders/`, `vae/`, `loras/`. The template tells you which file goes where.
 - With 40GB of VRAM, the **FP8** version is the comfortable choice, and its quality is almost the same as full precision.
-- **License check:** read the FLUX.1 dev license before using it for this project. Its weights are non-commercial, but the license says the images you generate can be used commercially. Confirm that's still true for the version you download.
+- **License check:** FLUX.1 dev's licence (v1.1.1) is **non-commercial for the weights *and* the images they produce**, so we only use it for learning in this module. Production keyframes use **Z-Image Turbo (Apache 2.0)**, which runs with the same kind of graph: `pipeline/workflows/keyframe_zimage.json`.
 
 Click **Run** (Queue). Your first image should appear in a few seconds to a minute.
 

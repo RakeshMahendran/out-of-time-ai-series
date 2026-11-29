@@ -36,3 +36,7 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated datasets (images)
+pipeline/datasets/
+.venv-parler/

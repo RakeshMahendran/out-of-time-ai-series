@@ -5,7 +5,7 @@ Five modules. Each one teaches a concept and produces part of the 60-second test
 | Module | You learn | You produce | Guide |
 | --- | --- | --- | --- |
 | 1. ComfyUI + FLUX basics | Diffusion, nodes and workflows; steps, guidance and seed; latents and the VAE | First images of Kavin, and a tuned keyframe workflow | [01-comfyui-basics.md](01-comfyui-basics.md) |
-| 2. Image-to-video with Wan 2.2 | Video diffusion, frames and fps, motion prompts, mixture-of-experts, FP8, speed-up LoRAs | Shots 1–7 animated as 5-second clips | written when we reach it |
+| 2. Image-to-video with Wan 2.2 | Video diffusion, frames and fps, motion prompts, mixture-of-experts, FP8, speed-up LoRAs | Shots 1–7 animated as 5-second clips | done in practice: see `pipeline/README.md` (guide to be written) |
 | 3. Automation through the API | Workflow API JSON, `POST /prompt`, the websocket, `/history` and `/view`; a shot-list JSON from the Claude API | A Python client that renders a whole shot list unattended | written when we reach it |
 | 4. Character consistency | LoRA training on images, datasets, captioning, rank | A Kavin LoRA, plus a before/after comparison across shots | written when we reach it |
 | 5. Voice and assembly | Designing voices with Parler-TTS, cloning with Chatterbox, Whisper QA, FFmpeg | The finished 60-second test video | written when we reach it |

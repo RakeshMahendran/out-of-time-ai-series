@@ -1,0 +1,61 @@
+# Kavin character LoRA on Z-Image Turbo (Apache 2.0) with ai-toolkit (MIT).
+# Run: cd ~/ai-toolkit && .venv/bin/python run.py <this file>
+job: extension
+config:
+  name: "kavin_zimage_v2"
+  process:
+    - type: "sd_trainer"
+      training_folder: "~/ai-toolkit/output"   # set an absolute path on your machine
+      device: cuda:0
+      trigger_word: "kvn_man"
+      network:
+        type: "lora"
+        linear: 32          # rank: capacity of the add-on (like LoRA r in LLM fine-tuning)
+        linear_alpha: 32
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 8
+      datasets:
+        - folder_path: "/kvm/HBL-Automation/out-of-time-ai-series/pipeline/datasets/kavin"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [512, 768, 1024]
+      train:
+        batch_size: 2
+        steps: 1500
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        timestep_type: "weighted"
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        dtype: bf16
+        unload_text_encoder: false
+      model:
+        arch: "zimage"
+        name_or_path: "Tongyi-MAI/Z-Image-Turbo"
+        assistant_lora_path: "ostris/zimage_turbo_training_adapter/zimage_turbo_training_adapter_v2.safetensors"
+        quantize: false   # full bf16: we have the VRAM on the 4g slice
+        quantize_te: false
+      sample:
+        sampler: "flowmatch"
+        sample_every: 250
+        width: 1280
+        height: 720
+        prompts:
+          - "kvn_man, medium shot, waist-deep in a brown river among ancient labourers, shouting, dawn haze, cinematic film still"
+          - "kvn_man, lying face-down on a sandy riverbank at sunrise, propped on one arm, palm trees behind, cinematic film still"
+          - "kvn_man, sitting at a wooden table at night, oil lamp, cool blue moonlight through window bars, cinematic film still"
+          - "kvn_man, close-up portrait, laughing, golden hour light"
+        neg: ""
+        seed: 42
+        walk_seed: false
+        guidance_scale: 1
+        sample_steps: 9
+meta:
+  name: "kavin_zimage_v2"
+  version: "1.0"

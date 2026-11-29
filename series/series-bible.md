@@ -30,7 +30,7 @@ Four recurring characters. Kavin appears in every era; Paati bookends each episo
 | **Ilai**, appears 15–16 years old | Sharp eyes, a small scar on the left eyebrow, hair tied with a red thread. Costume changes with the era; face, scar and thread never do | Unknown, the season's mystery | — | Carries a knotted measuring cord; says one line per episode that shows she knows who Kavin is |
 | **The brass level** | A 1930s surveyor's dumpy level, brass and black enamel, with a cracked spirit bubble and the initials "R.V." engraved | The device: touch it and the bubble glows; he wakes in another era | Only returns him once the bubble settles level, which happens when he understands the era's problem | — |
 
-**Character reference prompts (FLUX).** Generate 20–30 images per character, keep the best 15, and train a character LoRA so the face stays consistent across 60+ shots.
+**Character reference prompts (Z-Image Turbo).** Generate a close-up portrait per character, pick one as the reference face, turn it into ~25 varied shots of the same person with Qwen-Image-Edit-2511, and train a character LoRA so the face stays consistent across 60+ shots. (Kavin's LoRA: `pipeline/lora/kavin_zimage.yaml`, trigger word `kvn_man`.)
 
 - **Kavin:** `cinematic portrait of a 29-year-old South Indian man, lean build, short curly black hair, thin rimless glasses, light stubble, grey half-sleeve cotton shirt with a pen in the chest pocket, khaki cargo trousers, black digital watch, canvas sling bag, warm natural light, 35mm film look, shallow depth of field`
 - **Paati:** `cinematic portrait of a 78-year-old Tamil grandmother, silver hair in a low bun, muted green cotton sari, reading glasses on a chain, seated on a wooden easy chair on a red-tiled verandah, late afternoon light, 35mm film look`
@@ -46,24 +46,25 @@ The look is grounded cinematic realism: warm, dusty, lived-in, never glossy fant
 **Rules that make AI video work for this format:**
 
 1. **Voiceover, not lip-sync.** Kavin narrates in first person. Characters are shown in wide or over-the-shoulder shots, or with their mouths out of frame. This avoids the hardest thing for open models, synced talking faces.
-2. **Keyframe first, then animate.** For every shot, make a still with FLUX plus the character LoRA, then animate it with Wan 2.2 image-to-video. Never use text-to-video for shots with a character in them.
+2. **Keyframe first, then animate.** For every shot, make a still with Z-Image Turbo plus the character LoRA, then animate it with Wan 2.2 image-to-video. Never use text-to-video for shots with a character in them.
 3. **One action per clip.** Each 5-second clip carries one clear motion ("he wades forward", "the boulder drops"). Complex action is cut across shots, not crammed into one.
 4. **Fixed palette per era.** Each episode picks two dominant colors (Ep 1: river-mud brown and Kaveri green). Present-day Paati scenes are always cool blue evening light, so the viewer knows instantly when they're home.
 5. **Diagram overlays.** The "how it worked" beat uses simple animated line diagrams (Manim or similar), not AI video. They're accurate, and they add authored content to every episode.
 
-**Pipeline on the 40GB GPU (Linux VM)** — run each stage one after another, unloading models between them:
+**Pipeline (shared H200 GPU server, MIG slices; see `pipeline/README.md`)**. Every model here allows commercial use of its outputs (checked 2026-11-29):
 
 | Stage | Tool | Notes |
 | --- | --- | --- |
 | Script | Claude, plus human-approved outline and fact-check | Draft, then verify every fact against sources |
 | Shot list | Claude API (structured outputs) → JSON | Shot number, keyframe prompt, motion prompt, VO line, emotion tag |
-| Keyframes | FLUX.1 dev + character LoRA in ComfyUI | Check the license on the exact checkpoint you download |
-| Hero shots | Wan 2.2 A14B I2V, FP8, 720p, about 5 s per clip | Speed-up LoRAs for drafts, full steps for final renders |
+| Keyframes | Z-Image Turbo (Apache 2.0) + character LoRA in ComfyUI | 8 steps, ~4 s per 1280×720 image. FLUX.1 dev is **not** used: its licence is non-commercial for outputs too |
+| Character LoRA | ai-toolkit (MIT) on Z-Image, dataset from Qwen-Image-Edit-2511 (Apache 2.0) | ~25 images, rank 32, 1,000 steps × batch 2 |
+| Hero shots | Wan 2.2 A14B I2V, FP8, 720p, about 5 s per clip (Apache 2.0) | LightX2V 4-step LoRA (Apache 2.0): ~3–5 min per clip vs ~29 min at 20 steps |
+| Smooth motion | RIFE 4.9 (MIT) | 16 → 32 fps |
 | Drafts / B-roll | Wan 2.2 TI2V-5B | Faster; fine for landscapes and crowds |
-| Voice design | Parler-TTS (Apache 2.0) | One-time: design synthetic voices for Kavin, Paati, Ilai |
-| Voice | Chatterbox (MIT) cloned from the designed reference voices; Kokoro (Apache 2.0) fallback | Avoid XTTS-v2 and F5-TTS weights: non-commercial licenses |
+| Voice | Indic Parler-TTS (Apache 2.0, gated: accept on Hugging Face) — synthetic Indian-English speakers; Kokoro (Apache 2.0) fallback | Never clone a real voice. Avoid XTTS-v2 and F5-TTS weights: non-commercial licenses. Use `tts_text` for phonetic spellings (e.g. initials) |
 | Voice QA | Whisper → compare transcript to script, pick best of 3 takes | Catches skipped / garbled words |
-| Music / SFX | YouTube Audio Library | Cleared for monetization |
+| Music / SFX | ACE-Step 1.5 (MIT), generated per episode; YouTube Audio Library as backup | **No film music, ever.** Prompt by genre and instruments, never by artist or film name. Upload as Private first to check Content ID |
 | Assembly | FFmpeg (loudnorm to about -14 LUFS), captions | Also export SRT for the Tamil track later |
 
 **Budget per episode:** about 60–70 clips for an 8-minute episode, plus diagram and still shots. Roughly a day of GPU time per episode. One episode a week at first.
@@ -220,13 +221,13 @@ About 8 minutes, roughly 1,050 words of voiceover at 140 words a minute, and 34 
 - [ ] Is the diagram overlay authored (not AI video)?
 - [ ] Was the script approved by a human at the outline, fact-check and final-cut checkpoints?
 - [ ] Is "Altered or synthetic content" set to Yes in YouTube Studio, with an on-screen AI dramatisation label?
-- [ ] Is all music and SFX from the YouTube Audio Library or otherwise licensed?
+- [ ] Is all music our own ACE-Step generation (prompt + seed saved) or from the YouTube Audio Library? No film music, no artist names in prompts? Did a Private upload pass Content ID?
 - [ ] Is the thumbnail an honest image from the episode, with no deities, gore or misleading claims?
 
 ## Next steps
 
 - [ ] Update this bible with the research playbook (risk-ordered season, 8–9 min episodes, checkpoints).
-- [ ] Set up the Linux GPU VM: ComfyUI, Wan 2.2, FLUX.1 dev, Parler-TTS, Chatterbox, Whisper, FFmpeg.
-- [ ] Design and approve Kavin, Paati, Ilai and the brass level; train Kavin's LoRA; design the synthetic voices.
+- [x] Set up the GPU server: ComfyUI, Z-Image Turbo, Qwen-Image-Edit, Wan 2.2 + LightX2V, RIFE, ACE-Step, Indic Parler-TTS, Whisper, ai-toolkit (2026-11-29).
+- [ ] Design and approve Kavin, Paati, Ilai and the brass level; train Kavin's LoRA; design the synthetic voices. *(Kavin reference + LoRA v2 done 2026-11-29; voice shortlist: 6 Indic Parler speakers.)*
 - [ ] Produce a 60-second test (Scenes 1 and 2) before committing a full day of GPU time.
 - [ ] **Pilot before the season:** produce Episode 1 in full, post it with its 3 Shorts, track for 2 weeks. Continue if average view duration is above 40% and Shorts send viewers to the episode.
